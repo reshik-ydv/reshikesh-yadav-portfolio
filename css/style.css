@@ -3817,3 +3817,232 @@ body #page {
 #body.home .footer div ul li a span {
     background: none;
 }
+
+
+/* =========================================
+   JAPAN STUDENT BUDGET CALCULATOR
+   ========================================= */
+
+#budget-calculator {
+    max-width: 1000px;
+    margin: 55px auto;
+    padding: 40px 30px;
+    box-sizing: border-box;
+
+    background: linear-gradient(135deg, #10162d, #272045);
+    border: 1px solid #7655e8;
+    border-radius: 22px;
+
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+/* Heading */
+
+#budget-calculator .budget-heading span {
+    color: #b9a4ff;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+#budget-calculator .budget-heading h2 {
+    color: #ffffff;
+    font-size: 29px;
+    line-height: 1.3;
+    margin: 15px 0;
+}
+
+#budget-calculator .budget-heading p {
+    color: #d3cbe9;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 35px;
+}
+
+/* Input grid */
+
+#budget-calculator .budget-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    text-align: left;
+}
+
+#budget-calculator .budget-field {
+    min-width: 0;
+}
+
+#budget-calculator .budget-field-wide {
+    grid-column: 1 / -1;
+}
+
+#budget-calculator .budget-field label {
+    display: block;
+    color: #cbb9ff;
+    font-size: 13px;
+    margin-bottom: 9px;
+}
+
+#budget-calculator .budget-field input {
+    width: 100%;
+    padding: 14px;
+    box-sizing: border-box;
+
+    background: #161a34;
+    color: white;
+
+    border: 1px solid #55477a;
+    border-radius: 10px;
+
+    font-size: 17px;
+    outline: none;
+}
+
+#budget-calculator .budget-field input:focus {
+    border-color: #b59cff;
+    box-shadow: 0 0 12px rgba(118, 85, 255, 0.25);
+}
+
+/* Calculate button */
+
+#calculate-budget {
+    display: block;
+    width: 100%;
+    max-width: 360px;
+    margin: 35px auto 15px;
+    padding: 16px;
+
+    background: linear-gradient(90deg, #6446d8, #9569e8);
+    color: white;
+
+    border: none;
+    border-radius: 12px;
+
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#calculate-budget:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(130, 93, 255, 0.3);
+}
+
+#budget-error {
+    color: #ffb4b4;
+    font-size: 14px;
+}
+
+/* Results */
+
+#budget-results[hidden] {
+    display: none;
+}
+
+#budget-calculator .budget-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin-top: 30px;
+}
+
+#budget-calculator .budget-stat {
+    min-width: 0;
+    padding: 22px 12px;
+    box-sizing: border-box;
+
+    background: #1c2442;
+    border: 1px solid #464575;
+    border-radius: 14px;
+}
+
+#budget-calculator .budget-stat h3 {
+    color: #b9a4ff;
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin: 0 0 14px;
+}
+
+#budget-calculator .budget-stat p {
+    color: white;
+    font-size: clamp(16px, 2.5vw, 25px);
+    font-weight: bold;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+#budget-calculator #monthly-balance.negative {
+    color: #ff9f9f;
+}
+
+#budget-calculator #monthly-balance.positive {
+    color: #8de2b2;
+}
+
+/* Financial insight */
+
+#budget-calculator .budget-insight {
+    margin-top: 25px;
+    padding: 25px;
+    text-align: left;
+
+    background: rgba(118, 85, 232, 0.1);
+    border: 1px solid #55477a;
+    border-radius: 14px;
+}
+
+#budget-calculator .budget-insight h3 {
+    color: #cbb9ff;
+    font-size: 16px;
+    margin: 0 0 16px;
+}
+
+#budget-calculator .budget-insight p {
+    color: #e1dbf3;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 10px 0;
+}
+
+#budget-calculator .budget-note {
+    color: #aaa3c3;
+    font-size: 11px;
+    line-height: 1.7;
+    margin: 20px 0 0;
+}
+
+/* Responsive layout */
+
+@media screen and (max-width: 650px) {
+
+    #budget-calculator {
+        margin: 35px 12px;
+        padding: 25px 16px;
+    }
+
+    #budget-calculator .budget-heading h2 {
+        font-size: 23px;
+    }
+
+    #budget-calculator .budget-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    #budget-calculator .budget-field-wide {
+        grid-column: auto;
+    }
+
+    #budget-calculator .budget-stat-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #budget-calculator .budget-stat p {
+        font-size: 24px;
+    }
+}

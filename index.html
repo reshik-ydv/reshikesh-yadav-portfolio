@@ -93,25 +93,119 @@
 <p>Not every idea starts with a perfect plan. Sometimes it starts with curiosity, a blank page, and one line of code. Here I turn those small beginnings into projects, document what I discover, and invite you to explore what I'm making next.</p>
 </div>
 </div>
-<!-- MY INTERACTIVE STUDY PLANNER -->
-<section id="study-planner">
-<h2>MY STUDY PLANNER</h2>
-<p>Plan smarter. Study better.</p>
-<label for="study-hours">Weekly Study Hours</label>
-<input id="study-hours" min="1" type="number" value="14"/>
-<label for="study-days">Study Days</label>
-<select id="study-days">
-<option value="3">3 Days</option>
-<option value="4">4 Days</option>
-<option value="5">5 Days</option>
-<option value="6">6 Days</option>
-<option selected="" value="7">7 Days</option>
-</select>
-<button id="calculate-plan" type="button">
-        Calculate My Study Plan
+
+<!-- JAPAN STUDENT BUDGET CALCULATOR -->
+<section id="budget-calculator">
+
+    <div class="budget-heading">
+        <span>SMART STUDENT TOOL</span>
+        <h2>JAPAN STUDENT MONEY PLANNER</h2>
+        <p>Calculate your monthly income, living expenses,
+        savings, and financial goals in Japan.</p>
+    </div>
+
+    <div class="budget-grid">
+
+        <div class="budget-field">
+            <label for="hourly-wage">Hourly Wage (¥)</label>
+            <input type="number" id="hourly-wage"
+                   min="0" value="1250">
+        </div>
+
+        <div class="budget-field">
+            <label for="weekly-hours">Working Hours / Week</label>
+            <input type="number" id="weekly-hours"
+                   min="0" max="168" value="20">
+        </div>
+
+        <div class="budget-field">
+            <label for="extra-income">Other Monthly Funds (¥)</label>
+            <input type="number" id="extra-income"
+                   min="0" value="0">
+        </div>
+
+        <div class="budget-field">
+            <label for="rent-cost">Rent (¥)</label>
+            <input type="number" id="rent-cost"
+                   min="0" value="35000">
+        </div>
+
+        <div class="budget-field">
+            <label for="food-cost">Food (¥)</label>
+            <input type="number" id="food-cost"
+                   min="0" value="30000">
+        </div>
+
+        <div class="budget-field">
+            <label for="utilities-cost">Utilities (¥)</label>
+            <input type="number" id="utilities-cost"
+                   min="0" value="8000">
+        </div>
+
+        <div class="budget-field">
+            <label for="transport-cost">Transportation (¥)</label>
+            <input type="number" id="transport-cost"
+                   min="0" value="6000">
+        </div>
+
+        <div class="budget-field">
+            <label for="other-cost">Other Expenses (¥)</label>
+            <input type="number" id="other-cost"
+                   min="0" value="10000">
+        </div>
+
+        <div class="budget-field budget-field-wide">
+            <label for="savings-goal">Savings Goal (¥)</label>
+            <input type="number" id="savings-goal"
+                   min="0" value="150000">
+        </div>
+
+    </div>
+
+    <button type="button" id="calculate-budget">
+        CALCULATE MY BUDGET
     </button>
-<p aria-live="polite" id="study-result"></p>
+
+    <p id="budget-error" role="alert"></p>
+
+    <div id="budget-results" hidden>
+
+        <div class="budget-stat-grid">
+
+            <div class="budget-stat">
+                <h3>MONTHLY INCOME</h3>
+                <p id="monthly-income">¥0</p>
+            </div>
+
+            <div class="budget-stat">
+                <h3>MONTHLY EXPENSES</h3>
+                <p id="monthly-expenses">¥0</p>
+            </div>
+
+            <div class="budget-stat">
+                <h3>MONEY REMAINING</h3>
+                <p id="monthly-balance">¥0</p>
+            </div>
+
+        </div>
+
+        <div class="budget-insight">
+            <h3>YOUR FINANCIAL OUTLOOK</h3>
+            <p id="budget-message"></p>
+            <p id="savings-message"></p>
+            <p id="hours-message"></p>
+        </div>
+
+        <p class="budget-note">
+            Estimates use 52 weeks / 12 months.
+            Wages are calculated before tax and deductions.
+            Follow applicable work-hour and visa rules.
+        </p>
+
+    </div>
+
 </section>
+
 <div class="footer">
 <div>
 <ul>
@@ -354,8 +448,7 @@
 
         // Also update the homepage welcome banner
         document.getElementById("welcome-message")
-            .textContent = "Welcome! Explore a project, read a story, or try my study planner.";
-
+.textContent = "Welcome! Explore my projects, discover my journey, or try the Student Money Planner.";
         // Show popup
         let popup = document.getElementById("welcome-popup");
         popup.hidden = false;
@@ -368,48 +461,164 @@
 
     });
 </script>
+
 <script>
-    // My original JavaScript function
-    function calculateStudyPlan() {
+    // Japan Student Budget Calculator
 
-        let hoursInput =
-            document.getElementById("study-hours").value;
+    function calculateStudentBudget() {
 
-        let hours = Number(hoursInput);
+        // Read all input fields
+        const fieldIds = [
+            "hourly-wage",
+            "weekly-hours",
+            "extra-income",
+            "rent-cost",
+            "food-cost",
+            "utilities-cost",
+            "transport-cost",
+            "other-cost",
+            "savings-goal"
+        ];
 
-        let days = Number(
-            document.getElementById("study-days").value
-        );
+        const rawValues = fieldIds.map(function(id) {
+            return document.getElementById(id).value.trim();
+        });
 
-        let result =
-            document.getElementById("study-result");
+        const error = document.getElementById("budget-error");
+        const results = document.getElementById("budget-results");
 
-        // Check invalid input
-        if (hoursInput.trim() === "" ||
-            !Number.isFinite(hours) ||
-            hours <= 0 ||
-            hours > days * 24) {
-
-            result.textContent =
-                "Please enter valid study hours!";
+        // Validate the visitor's input
+        if (rawValues.some(value => value === "")) {
+            error.textContent = "Please complete every field.";
+            results.hidden = true;
             return;
         }
 
-        // Calculate daily study time
-        let totalMinutes = Math.round(hours * 60 / days);
+        const values = rawValues.map(Number);
 
-        let dailyHours = Math.floor(totalMinutes / 60);
-        let dailyMinutes = totalMinutes % 60;
+        if (values.some(value => !Number.isFinite(value) || value < 0)
+            || values[1] > 168) {
 
-        // Display the result
-        result.textContent =
-            "Study " + dailyHours +
-            " hours and " + dailyMinutes +
-            " minutes per day!";
+            error.textContent = "Please enter valid positive values.";
+            results.hidden = true;
+            return;
+        }
+
+        error.textContent = "";
+
+        const [
+            wage,
+            weeklyHours,
+            extraIncome,
+            rent,
+            food,
+            utilities,
+            transport,
+            other,
+            savingsGoal
+        ] = values;
+
+        // Estimate monthly earnings
+        const monthlyPay = wage * weeklyHours * 52 / 12;
+        const totalIncome = monthlyPay + extraIncome;
+
+        // Add monthly living expenses
+        const totalExpenses =
+            rent + food + utilities + transport + other;
+
+        // Calculate remaining money
+        const balance = totalIncome - totalExpenses;
+
+        // Format the result as Japanese yen
+        function yen(amount) {
+            return new Intl.NumberFormat("ja-JP", {
+                style: "currency",
+                currency: "JPY",
+                maximumFractionDigits: 0
+            }).format(amount);
+        }
+
+        // Display financial summary
+        document.getElementById("monthly-income")
+            .textContent = yen(totalIncome);
+
+        document.getElementById("monthly-expenses")
+            .textContent = yen(totalExpenses);
+
+        const balanceElement =
+            document.getElementById("monthly-balance");
+
+        balanceElement.textContent = yen(balance);
+
+        balanceElement.classList.toggle("negative", balance < 0);
+        balanceElement.classList.toggle("positive", balance > 0);
+
+        // Give useful feedback
+        const message = document.getElementById("budget-message");
+
+        if (balance > 0) {
+            message.textContent =
+                "Great! Your estimated monthly surplus is "
+                + yen(balance) + ".";
+        } else if (balance < 0) {
+            message.textContent =
+                "Your estimated expenses exceed your funds by "
+                + yen(Math.abs(balance)) + " each month.";
+        } else {
+            message.textContent =
+                "Your income and expenses are equal. "
+                + "There is no estimated surplus this month.";
+        }
+
+        // Estimate months to reach a savings goal
+        const savingsMessage =
+            document.getElementById("savings-message");
+
+        if (savingsGoal === 0) {
+            savingsMessage.textContent =
+                "Enter a savings goal to calculate your timeline.";
+        } else if (balance > 0) {
+            const monthsNeeded = Math.ceil(savingsGoal / balance);
+
+            savingsMessage.textContent =
+                "To save " + yen(savingsGoal)
+                + ", you would need approximately "
+                + monthsNeeded + " month(s) at this rate.";
+        } else {
+            savingsMessage.textContent =
+                "A positive monthly balance is needed "
+                + "to make progress toward your savings goal.";
+        }
+
+        // Estimate hours required to cover expenses
+        const hoursMessage =
+            document.getElementById("hours-message");
+
+        if (wage > 0) {
+            const requiredHours = Math.max(
+                0,
+                (totalExpenses - extraIncome) /
+                (wage * 52 / 12)
+            );
+
+            hoursMessage.textContent =
+                "At your entered hourly wage, covering "
+                + "these expenses would require about "
+                + requiredHours.toFixed(1)
+                + " work hours per week, before deductions.";
+        } else {
+            hoursMessage.textContent =
+                "Enter an hourly wage above zero "
+                + "to estimate working hours.";
+        }
+
+        // Reveal the results
+        results.hidden = false;
     }
 
-    document.getElementById("calculate-plan")
-        .addEventListener("click", calculateStudyPlan);
+    document.getElementById("calculate-budget")
+        .addEventListener("click", calculateStudentBudget);
 </script>
+
 </body>
 </html>
