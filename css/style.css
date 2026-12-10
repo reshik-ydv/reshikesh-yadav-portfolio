@@ -4382,8 +4382,24 @@ body #page {
     text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
 }
 
-/* FINAL BACKGROUND SIZE IMPROVEMENT */
+/* ===== FINAL SEAMLESS BACKGROUND FIX ===== */
 
+/* Consistent backgrounds without abrupt image cutoffs */
+#body.home .header,
+#body.about-page .header,
+#body.projects-page .header,
+#body.proj1-page .header,
+#body.proj2-page .header,
+#body.life-page .header,
+#body.story-page .header,
+#body.contact-page .header {
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* Keep text readable */
 #body.home .header,
 #body.about-page .header,
 #body.projects-page .header,
@@ -4393,12 +4409,21 @@ body #page {
 #body.story-page .header,
 #body.contact-page .header {
     background-color: #0a1024;
-    background-size: 100% 100%, 100% auto;
-    background-position: center, center top;
-    background-repeat: no-repeat;
 }
 
-@media (max-width: 650px) {
+/* Restore natural section heights */
+#body.about-page .header,
+#body.projects-page .header,
+#body.proj1-page .header,
+#body.proj2-page .header,
+#body.life-page .header,
+#body.story-page .header,
+#body.contact-page .header {
+    min-height: 0;
+}
+
+/* Mobile compatibility */
+@media screen and (max-width: 800px) {
     #body.home .header,
     #body.about-page .header,
     #body.projects-page .header,
@@ -4407,6 +4432,8 @@ body #page {
     #body.life-page .header,
     #body.story-page .header,
     #body.contact-page .header {
-        background-size: 100% 100%, auto 560px;
+        background-attachment: scroll;
+        background-size: cover;
+        background-position: center top;
     }
 }
