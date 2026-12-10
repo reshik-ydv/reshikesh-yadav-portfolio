@@ -4437,3 +4437,57 @@ body #page {
         background-position: center top;
     }
 }
+
+/* ===== CONTINUOUS PAGE BACKGROUNDS ===== */
+
+/* Home */
+#body.home {
+    background:
+        linear-gradient(rgba(8, 10, 28, .78),
+                        rgba(8, 10, 28, .88)),
+        url("../images/bg-home.jpg") center / cover no-repeat;
+}
+
+/* About */
+#body.about-page {
+    background:
+        linear-gradient(rgba(8, 10, 28, .78),
+                        rgba(8, 10, 28, .88)),
+        url("../images/bg-about.jpg") center / cover no-repeat;
+}
+
+/* Remove abrupt colored section backgrounds */
+#body.home .header,
+#body.home .body,
+#body.home .footer,
+#body.home #skills-showcase,
+#body.home #journey-feature,
+#body.about-page .header,
+#body.about-page .body,
+#body.about-page .footer,
+#body.about-page .section,
+#body.about-page .world-gallery {
+    background: transparent;
+}
+
+/* Soft separation between sections */
+#body.home .body,
+#body.home .footer,
+#body.home #skills-showcase,
+#body.home #journey-feature,
+#body.about-page .body,
+#body.about-page .footer,
+#body.about-page .section,
+#body.about-page .world-gallery {
+    border-top: 1px solid rgba(255,255,255,.10);
+}
+
+/* Other pages already have their individual images */
+#body.projects-page .header,
+#body.proj1-page .header,
+#body.proj2-page .header,
+#body.life-page .header,
+#body.story-page .header,
+#body.contact-page .header {
+    background-attachment: scroll;
+}
