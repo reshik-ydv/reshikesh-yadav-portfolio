@@ -4238,50 +4238,20 @@ body #page {
     grid-column: span 2;
 }
 
-/* =====================================
-   CUSTOM BACKGROUND - BEYOND BORDERS
-   ===================================== */
 
-/* Homepage background */
-#body.home .header {
-    background:
-        linear-gradient(
-            rgba(6, 9, 27, 0.40),
-            rgba(8, 9, 29, 0.85)
-        ),
-        url("../images/tokyo-night.jpg");
-
-    background-position: center center;
-    background-size: cover;
-    background-repeat: no-repeat;
+/* ========================================================================
+   BEYOND BORDERS — FINAL DESIGN SYSTEM
+   One cinematic hero per page, then readable dark editorial sections.
+   Never use fixed backgrounds or stretch photos across long content pages.
+   ======================================================================== */
+:root { --ink:#0b1224; --panel:#111c34; --panel-alt:#15213c;
+        --edge:rgba(196,205,255,.11); --accent:#b7a0ff; }
+body, body #page { background:#0b1224; }
+#body, #body.home, #body.about, #body.about-page, #body.portfolio-page,
+#body.project-detail, #body.life-page, #body.contact-page {
+  background:#0b1224; min-height:0;
 }
-
-/* About Me background */
-#body.about .header {
-    background:
-        linear-gradient(
-            rgba(8, 11, 30, 0.35),
-            rgba(8, 11, 30, 0.80)
-        ),
-        url("../images/nepal-himalayas.jpg");
-
-    background-position: center center;
-    background-size: cover;
-    background-repeat: no-repeat;
-}
-
-/* Main website background */
-body #page {
-    background: linear-gradient(
-        135deg,
-        #070c1e 0%,
-        #121c36 55%,
-        #21183e 100%
-    );
-}
-/* ===== PAGE BACKGROUND IMAGES ===== */
-
-/* Common background style for top sections */
+/* The photographic hero exists ONLY in a top fade, NOT down every page. */
 #body.home .header,
 #body.about-page .header,
 #body.projects-page .header,
@@ -4290,63 +4260,36 @@ body #page {
 #body.life-page .header,
 #body.story-page .header,
 #body.contact-page .header {
-    background-size: cover;
-    background-position: center center;
-    background-repeat: no-repeat;
-    min-height: 520px;
-    position: relative;
+  position:relative; isolation:isolate; overflow:hidden;
+  background:#0b1224 !important;
+  background-attachment:scroll !important;
+  min-height:0;
 }
-
-/* Dark overlay feeling using gradient + image */
-#body.home .header {
-    background-image:
-        linear-gradient(rgba(8, 14, 30, 0.55), rgba(8, 14, 30, 0.70)),
-        url("../images/bg-home.jpg");
+#body.home .header::before,
+#body.about-page .header::before,
+#body.projects-page .header::before,
+#body.proj1-page .header::before,
+#body.proj2-page .header::before,
+#body.life-page .header::before,
+#body.story-page .header::before,
+#body.contact-page .header::before {
+  content:""; position:absolute; inset:0 0 auto; height:540px;
+  z-index:-1; pointer-events:none;
+  background-image:linear-gradient(to bottom,
+    rgba(5,10,26,.34) 0%,rgba(7,12,28,.58) 47%,
+    rgba(11,18,36,.90) 78%,#0b1224 100%),var(--hero-image);
+  background-position:center top; background-size:cover;
+  background-repeat:no-repeat;
 }
-
-#body.about-page .header {
-    background-image:
-        linear-gradient(rgba(8, 14, 30, 0.55), rgba(8, 14, 30, 0.70)),
-        url("../images/bg-about.jpg");
-}
-
-#body.projects-page .header {
-    background-image:
-        linear-gradient(rgba(8, 14, 30, 0.55), rgba(8, 14, 30, 0.70)),
-        url("../images/bg-projects.jpg");
-}
-
-#body.proj1-page .header {
-    background-image:
-        linear-gradient(rgba(8, 14, 30, 0.55), rgba(8, 14, 30, 0.70)),
-        url("../images/bg-proj1.jpg");
-}
-
-#body.proj2-page .header {
-    background-image:
-        linear-gradient(rgba(8, 14, 30, 0.55), rgba(8, 14, 30, 0.70)),
-        url("../images/bg-proj2.jpg");
-}
-
-#body.life-page .header {
-    background-image:
-        linear-gradient(rgba(8, 14, 30, 0.55), rgba(8, 14, 30, 0.70)),
-        url("../images/bg-blog.jpg");
-}
-
-#body.story-page .header {
-    background-image:
-        linear-gradient(rgba(8, 14, 30, 0.55), rgba(8, 14, 30, 0.70)),
-        url("../images/bg-story.jpg");
-}
-
-#body.contact-page .header {
-    background-image:
-        linear-gradient(rgba(8, 14, 30, 0.55), rgba(8, 14, 30, 0.70)),
-        url("../images/bg-contact.jpg");
-}
-
-/* Make content appear above background nicely */
+#body.home .header { --hero-image:url("../images/bg-home.jpg"); }
+#body.about-page .header { --hero-image:url("../images/bg-about.jpg"); }
+#body.projects-page .header { --hero-image:url("../images/bg-projects.jpg"); }
+#body.proj1-page .header { --hero-image:url("../images/bg-proj1.jpg"); }
+#body.proj2-page .header { --hero-image:url("../images/bg-proj2.jpg"); }
+#body.life-page .header { --hero-image:url("../images/bg-blog.jpg"); }
+#body.story-page .header { --hero-image:url("../images/bg-story.jpg"); }
+#body.contact-page .header { --hero-image:url("../images/bg-contact.jpg"); }
+/* Legacy header and nested template wrappers are not translucent cards. */
 #body.home .header > div,
 #body.about-page .header > div,
 #body.projects-page .header > div,
@@ -4355,139 +4298,48 @@ body #page {
 #body.life-page .header > div,
 #body.story-page .header > div,
 #body.contact-page .header > div {
-    position: relative;
-    z-index: 2;
-    padding-top: 40px;
-    padding-bottom: 40px;
+  position:relative; z-index:1;
 }
-
-/* Optional: slightly more readable headings on image backgrounds */
-#body.home .header h1,
-#body.home .header h2,
-#body.home .header h3,
-#body.about-page .header h1,
-#body.about-page .header h2,
-#body.projects-page .header h1,
-#body.projects-page .header h2,
-#body.proj1-page .header h1,
-#body.proj1-page .header h2,
-#body.proj2-page .header h1,
-#body.proj2-page .header h2,
-#body.life-page .header h1,
-#body.life-page .header h2,
-#body.story-page .header h1,
-#body.story-page .header h2,
-#body.contact-page .header h1,
-#body.contact-page .header h2 {
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+/* Intentional bands: preserve clear separation without hard black gaps. */
+#body.home .body { background:#111c34 !important; min-height:0; }
+#body.home .footer { background:#0e182d !important; }
+#skills-showcase { background:#111c34 !important; }
+#journey-feature { background:#0e182d !important; }
+#body.about-page .body { background:#111c34 !important; }
+#body.about-page .footer { background:#0e182d !important; }
+#body.about-page .section { background:#111c34 !important; }
+#body.about-page .world-gallery { background:#0e182d !important; }
+#body.home .body, #body.home .footer, #skills-showcase,
+#journey-feature, #body.about-page .body, #body.about-page .footer,
+#body.about-page .section, #body.about-page .world-gallery {
+  border-top:1px solid var(--edge); box-sizing:border-box;
 }
-
-/* ===== FINAL SEAMLESS BACKGROUND FIX ===== */
-
-/* Consistent backgrounds without abrupt image cutoffs */
-#body.home .header,
-#body.about-page .header,
-#body.projects-page .header,
-#body.proj1-page .header,
-#body.proj2-page .header,
-#body.life-page .header,
-#body.story-page .header,
-#body.contact-page .header {
-    background-size: cover;
-    background-position: center center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
+/* Let beautiful images stay in cards, with crisp proportions. */
+#body.about-page .gallery-card, #journey-feature .journey-photo,
+#body.story-page .story-photo { border-color:rgba(196,205,255,.24); }
+#body.home .header div h3 {
+  background:rgba(13,22,44,.76); color:#ede7ff;
+  border:1px solid var(--edge); border-radius:12px;
+  box-sizing:border-box;
 }
-
-/* Keep text readable */
-#body.home .header,
-#body.about-page .header,
-#body.projects-page .header,
-#body.proj1-page .header,
-#body.proj2-page .header,
-#body.life-page .header,
-#body.story-page .header,
-#body.contact-page .header {
-    background-color: #0a1024;
+/* Calculator is a deliberate compact, centered feature. */
+#simple-calc { background:#17223c !important;
+  border:1px solid rgba(180,158,255,.36) !important;
+  box-shadow:0 16px 42px rgba(0,0,0,.32); }
+/* Keep the calculator visually centered within its own dark band. */
+#body.home > #simple-calc { margin:34px auto 42px; }
+#body.home { background:#0b1224 !important; }
+/* Accessible focus and reduced motion */
+a:focus-visible, button:focus-visible, input:focus-visible,
+textarea:focus-visible { outline:2px solid #c5b3ff; outline-offset:3px; }
+@media (max-width:700px) {
+  #body.home .header::before, #body.about-page .header::before,
+  #body.projects-page .header::before, #body.proj1-page .header::before,
+  #body.proj2-page .header::before, #body.life-page .header::before,
+  #body.story-page .header::before, #body.contact-page .header::before {
+    height:430px; background-position: center top;
+  }
 }
-
-/* Restore natural section heights */
-#body.about-page .header,
-#body.projects-page .header,
-#body.proj1-page .header,
-#body.proj2-page .header,
-#body.life-page .header,
-#body.story-page .header,
-#body.contact-page .header {
-    min-height: 0;
-}
-
-/* Mobile compatibility */
-@media screen and (max-width: 800px) {
-    #body.home .header,
-    #body.about-page .header,
-    #body.projects-page .header,
-    #body.proj1-page .header,
-    #body.proj2-page .header,
-    #body.life-page .header,
-    #body.story-page .header,
-    #body.contact-page .header {
-        background-attachment: scroll;
-        background-size: cover;
-        background-position: center top;
-    }
-}
-
-/* ===== CONTINUOUS PAGE BACKGROUNDS ===== */
-
-/* Home */
-#body.home {
-    background:
-        linear-gradient(rgba(8, 10, 28, .78),
-                        rgba(8, 10, 28, .88)),
-        url("../images/bg-home.jpg") center / cover no-repeat;
-}
-
-/* About */
-#body.about-page {
-    background:
-        linear-gradient(rgba(8, 10, 28, .78),
-                        rgba(8, 10, 28, .88)),
-        url("../images/bg-about.jpg") center / cover no-repeat;
-}
-
-/* Remove abrupt colored section backgrounds */
-#body.home .header,
-#body.home .body,
-#body.home .footer,
-#body.home #skills-showcase,
-#body.home #journey-feature,
-#body.about-page .header,
-#body.about-page .body,
-#body.about-page .footer,
-#body.about-page .section,
-#body.about-page .world-gallery {
-    background: transparent;
-}
-
-/* Soft separation between sections */
-#body.home .body,
-#body.home .footer,
-#body.home #skills-showcase,
-#body.home #journey-feature,
-#body.about-page .body,
-#body.about-page .footer,
-#body.about-page .section,
-#body.about-page .world-gallery {
-    border-top: 1px solid rgba(255,255,255,.10);
-}
-
-/* Other pages already have their individual images */
-#body.projects-page .header,
-#body.proj1-page .header,
-#body.proj2-page .header,
-#body.life-page .header,
-#body.story-page .header,
-#body.contact-page .header {
-    background-attachment: scroll;
+@media (prefers-reduced-motion:reduce) {
+  *, *::before, *::after { scroll-behavior:auto !important; }
 }
