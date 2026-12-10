@@ -4279,3 +4279,134 @@ body #page {
         #21183e 100%
     );
 }
+/* ===== PAGE BACKGROUND IMAGES ===== */
+
+/* Common background style for top sections */
+#body.home .header,
+#body.about-page .header,
+#body.projects-page .header,
+#body.proj1-page .header,
+#body.proj2-page .header,
+#body.life-page .header,
+#body.story-page .header,
+#body.contact-page .header {
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    min-height: 520px;
+    position: relative;
+}
+
+/* Dark overlay feeling using gradient + image */
+#body.home .header {
+    background-image:
+        linear-gradient(rgba(8, 14, 30, 0.55), rgba(8, 14, 30, 0.70)),
+        url("../images/bg-home.jpg");
+}
+
+#body.about-page .header {
+    background-image:
+        linear-gradient(rgba(8, 14, 30, 0.55), rgba(8, 14, 30, 0.70)),
+        url("../images/bg-about.jpg");
+}
+
+#body.projects-page .header {
+    background-image:
+        linear-gradient(rgba(8, 14, 30, 0.55), rgba(8, 14, 30, 0.70)),
+        url("../images/bg-projects.jpg");
+}
+
+#body.proj1-page .header {
+    background-image:
+        linear-gradient(rgba(8, 14, 30, 0.55), rgba(8, 14, 30, 0.70)),
+        url("../images/bg-proj1.jpg");
+}
+
+#body.proj2-page .header {
+    background-image:
+        linear-gradient(rgba(8, 14, 30, 0.55), rgba(8, 14, 30, 0.70)),
+        url("../images/bg-proj2.jpg");
+}
+
+#body.life-page .header {
+    background-image:
+        linear-gradient(rgba(8, 14, 30, 0.55), rgba(8, 14, 30, 0.70)),
+        url("../images/bg-blog.jpg");
+}
+
+#body.story-page .header {
+    background-image:
+        linear-gradient(rgba(8, 14, 30, 0.55), rgba(8, 14, 30, 0.70)),
+        url("../images/bg-story.jpg");
+}
+
+#body.contact-page .header {
+    background-image:
+        linear-gradient(rgba(8, 14, 30, 0.55), rgba(8, 14, 30, 0.70)),
+        url("../images/bg-contact.jpg");
+}
+
+/* Make content appear above background nicely */
+#body.home .header > div,
+#body.about-page .header > div,
+#body.projects-page .header > div,
+#body.proj1-page .header > div,
+#body.proj2-page .header > div,
+#body.life-page .header > div,
+#body.story-page .header > div,
+#body.contact-page .header > div {
+    position: relative;
+    z-index: 2;
+    padding-top: 40px;
+    padding-bottom: 40px;
+}
+
+/* Optional: slightly more readable headings on image backgrounds */
+#body.home .header h1,
+#body.home .header h2,
+#body.home .header h3,
+#body.about-page .header h1,
+#body.about-page .header h2,
+#body.projects-page .header h1,
+#body.projects-page .header h2,
+#body.proj1-page .header h1,
+#body.proj1-page .header h2,
+#body.proj2-page .header h1,
+#body.proj2-page .header h2,
+#body.life-page .header h1,
+#body.life-page .header h2,
+#body.story-page .header h1,
+#body.story-page .header h2,
+#body.contact-page .header h1,
+#body.contact-page .header h2 {
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+}
+
+/* FINAL BACKGROUND SIZE IMPROVEMENT */
+
+#body.home .header,
+#body.about-page .header,
+#body.projects-page .header,
+#body.proj1-page .header,
+#body.proj2-page .header,
+#body.life-page .header,
+#body.story-page .header,
+#body.contact-page .header {
+    background-color: #0a1024;
+    background-size: 100% 100%, 100% auto;
+    background-position: center, center top;
+    background-repeat: no-repeat;
+}
+
+@media (max-width: 650px) {
+    #body.home .header,
+    #body.about-page .header,
+    #body.projects-page .header,
+    #body.proj1-page .header,
+    #body.proj2-page .header,
+    #body.life-page .header,
+    #body.story-page .header,
+    #body.contact-page .header {
+        background-size: 100% 100%, auto 560px;
+    }
+}
