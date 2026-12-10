@@ -4237,3 +4237,45 @@ body #page {
 #simple-calc .calc-keys .calc-zero {
     grid-column: span 2;
 }
+
+/* =====================================
+   CUSTOM BACKGROUND - BEYOND BORDERS
+   ===================================== */
+
+/* Homepage background */
+#body.home .header {
+    background:
+        linear-gradient(
+            rgba(6, 9, 27, 0.40),
+            rgba(8, 9, 29, 0.85)
+        ),
+        url("../images/tokyo-night.jpg");
+
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+/* About Me background */
+#body.about .header {
+    background:
+        linear-gradient(
+            rgba(8, 11, 30, 0.35),
+            rgba(8, 11, 30, 0.80)
+        ),
+        url("../images/nepal-himalayas.jpg");
+
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+/* Main website background */
+body #page {
+    background: linear-gradient(
+        135deg,
+        #070c1e 0%,
+        #121c36 55%,
+        #21183e 100%
+    );
+}
